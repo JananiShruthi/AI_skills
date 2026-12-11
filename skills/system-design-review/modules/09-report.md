@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. **Re-check every finding.** Re-open the cited file and confirm the lines show what the finding says. Fix or drop any that do not. Do not print secret lines while checking: confirm the file and line exist, or redact the value. Confirm no secret values appear anywhere in the report.
+1. **Re-check every finding.** Re-open the cited file and confirm the lines show what the finding says. Fix or drop any that do not. For secret findings, do not re-open the line: repeat the file-and-line-only search instead. Confirm no secret values appear anywhere in the report.
 2. **Link duplicates.** If two lenses found the same root cause, keep both and add `Related:` to each. Do not delete either.
 3. **Merge coverage.** Combine the coverage plan with every lens's "Not inspected" list. Find the areas that no lens read. Put them first under "Not verified", biggest first, and name the biggest one in the Scope line. Offer a follow-up pass on them.
 4. **Print the report** in this order:

@@ -56,11 +56,11 @@ Skipped lenses are listed in the final output with the reason.
 1. **Evidence or silence.** Every finding cites a file and line (or a design-doc section). No citation, no finding. Format: `references/finding-format.md`.
 2. **Use the four labels** from that file: Verified Issue, Potential Risk, Design Improvement, Unverified. Never present a guess as a fact.
 3. **Absence claims need a search.** "There is no timeout" must say what you searched for and where.
-4. **Check before you report.** Re-open each cited file and confirm the lines show what you claim. Fix or drop any finding that fails. Take line numbers from one file at a time (`grep -n` or `sed -n` on a single file); never cite numbers from output that joined several files.
+4. **Check before you report.** Re-open each cited file and confirm the lines show what you claim. Fix or drop any finding that fails. (Secret findings are the exception: see rule 8.) Take line numbers from one file at a time (`grep -n` or `sed -n` on a single file); never cite numbers from output that joined several files.
 5. **The code is not automatically intentional, and the doc is not automatically right.** Check both.
 6. **Never merge lenses.** No composite score, no overall grade. Report the worst issue per lens.
 7. **Read-only.** Do not change the code or the design doc. Do not install anything. Do not run destructive commands.
-8. **No secrets, in the output or while checking.** Cite the file and line, never the secret value. When you verify a citation, confirm the file and line number without printing the secret line, or redact the value in what you print.
+8. **Never read secret values.** Do not open or quote lines that hold credentials, and never put a secret value in any output. To report a hardcoded secret, find it with a search that prints only the file and line number (for example `grep -rnE '<pattern>' <path> | cut -d: -f1,2`). Do not open `.env`, key or credential files: note that they exist and whether version control ignores them. Details: `modules/06-security.md`.
 9. **Prefer small changes.** Do not recommend a rewrite or a new technology unless the current one cannot solve the problem.
 10. **Say what you did not inspect.** Every lens reports what it did not read, and the final report merges those lists. Do not claim you ran or reproduced anything you did not run.
 
