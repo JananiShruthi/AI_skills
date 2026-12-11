@@ -31,6 +31,9 @@ The goal is to report that a secret is exposed without the secret ever entering 
 
 - Do not open `.env` files, private keys, certificates, token files or credential files. Note that they exist, and check `.gitignore` to see whether version control ignores them.
 - To find hardcoded secrets, search for a pattern and keep only the location, for example `grep -rnE '<pattern>' <path> | cut -d: -f1,2`. That prints `file:line` and drops the matching text.
+- To read a file that may hold a credential (settings, config, compose, CI files), mask those lines as you read: `sed -E 's#(://[^:/@]+:)[^@]+@#\1***@#; s#((password|passwd|secret|token|api[_-]?key|private[_-]?key)[^=:]*[=:][[:space:]]*).+#\1***#I' <file>`. Never `cat` such a file and never run an unmasked `grep` over it.
+- Never write a suspected secret into a command, a search pattern or a note, even to count or confirm it. Search for the shape (for example `://user:pass@`), not the value.
+- Well-known public defaults (for example a broker's guest account) are handled the same way: describe them in words ("the broker's public default account") and report them as a finding, because a public default in production is a risk in itself.
 - Do not open or quote a line you know holds a credential. Cite `file:line` and describe it in words ("a default password for the message broker is set here").
 - If you accidentally see a secret value, do not repeat it anywhere. Leave it out of findings, notes and replies.
 - To re-check a secret finding, repeat the file-and-line-only search. Do not re-open the line.

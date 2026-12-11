@@ -19,8 +19,8 @@ Rules:
 - Do not modify any file.
 - Every finding needs a file and line (or doc section). If you cannot cite it, do not report it.
 - Get line numbers from one file at a time (`grep -n` or `sed -n` on a single file). Never cite line numbers from output that joined several files together (for example `cat -n a b c`): the numbers keep counting across files and point past the end of the real file.
-- Before replying, re-open each cited location and confirm it shows what you claim.
-- Never read secret values. Do not open `.env`, key or credential files, and do not open or quote lines that hold credentials. To report a hardcoded secret, search with output that keeps only the location (for example `grep -rnE '<pattern>' <path> | cut -d: -f1,2`) and cite `file:line`. To re-check it, repeat that search instead of re-opening the line.
+- Before replying, re-open each cited location and confirm it shows what you claim. Read config and settings files through the masking filter in `modules/06-security.md` ("Handling secrets"), never with `cat` or an unmasked `grep`.
+- Never read secret values. Do not open `.env`, key or credential files, and do not open or quote lines that hold credentials. To report a hardcoded secret, search with output that keeps only the location (for example `grep -rnE '<pattern>' <path> | cut -d: -f1,2`) and cite `file:line`. To re-check it, repeat that search instead of re-opening the line. Never write a suspected secret into a command or search pattern, even a public default.
 - Other repo docs (README, docs/) may be cited as evidence of what they say. They are not the design document.
 
 System map and coverage plan (pasted here, or a file path you can read: <path>):
