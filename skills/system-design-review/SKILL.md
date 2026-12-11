@@ -15,6 +15,7 @@ Paths below are relative to this skill's folder.
 | --- | --- |
 | Codebase | The path the user gives, else the current working directory. |
 | Design document | Optional. Use it only if the user gives one. Never invent an "intended architecture". |
+| Other repo docs | README, `docs/`, ADRs the user did not give you. You may cite them as evidence of what they say (for example, the README says port 8000 but the Dockerfile uses 4010). They are not the design document: do not run Conformance against them and do not treat them as the intended design. |
 | HTML report | Only if the user asks for one. Otherwise print the findings in the chat. |
 
 ## Workflow
@@ -22,7 +23,7 @@ Paths below are relative to this skill's folder.
 | Phase | Module | Result |
 | --- | --- | --- |
 | 0. Preflight | `modules/00-preflight.md` | Inputs confirmed, scope and lenses chosen |
-| 1. Map | `modules/01-map.md` | A short factual system map |
+| 1. Map | `modules/01-map.md` | A short factual system map and a coverage plan |
 | 2. Lenses | one module per lens (below) | Findings per lens |
 | 3. Report | `modules/09-report.md` | Findings printed in the chat (or HTML if asked) |
 
@@ -44,10 +45,11 @@ Skipped lenses are listed in the final output with the reason.
 
 ## Running the lenses
 
-- **Your agent can start sub-agents:** start one per lens, in parallel, using `references/subagent-brief.md`. Paste the system map into each brief.
-- **Your agent cannot:** run the lenses one at a time, in table order. Write down each lens's findings before opening the next module. At the start of each lens, ignore conclusions from earlier lenses and look at the code again.
+- **Your agent can start sub-agents:** start one per lens, in parallel, using `references/subagent-brief.md`. Give each the system map and the coverage plan, either pasted into the brief or as a file path it can read.
+- **Your agent cannot:** run the lenses one at a time, in table order. Write down each lens's findings, and the areas it did not read, before opening the next module. At the start of each lens, ignore conclusions from earlier lenses and look at the code again.
 - A lens reads only the code, the design doc, the system map and its own module. It never reads another lens's findings.
 - **Do not invoke this skill again and do not spawn extra agents from inside a lens.** Do the lens work directly.
+- **Cost:** every lens is a full pass over the code, so a full review of a large repo with sub-agents can use several hundred thousand tokens. If the user asks for a quick or cheap review, run only Failure and recovery, Data and concurrency, and Security, and list the other lenses as skipped (reason: lighter run).
 
 ## Rules
 
@@ -58,16 +60,17 @@ Skipped lenses are listed in the final output with the reason.
 5. **The code is not automatically intentional, and the doc is not automatically right.** Check both.
 6. **Never merge lenses.** No composite score, no overall grade. Report the worst issue per lens.
 7. **Read-only.** Do not change the code or the design doc. Do not install anything. Do not run destructive commands.
-8. **No secrets in the output.** Cite the file and line, never the secret value.
+8. **No secrets, in the output or while checking.** Cite the file and line, never the secret value. When you verify a citation, confirm the file and line number without printing the secret line, or redact the value in what you print.
 9. **Prefer small changes.** Do not recommend a rewrite or a new technology unless the current one cannot solve the problem.
-10. **Say what you did not inspect.** Do not claim you ran or reproduced anything you did not run.
+10. **Say what you did not inspect.** Every lens reports what it did not read, and the final report merges those lists. Do not claim you ran or reproduced anything you did not run.
 
 ## It is working if
 
 - It stops before any analysis when the codebase path is missing or empty, or the design doc cannot be read.
-- The system map exists before any lens starts.
+- The system map and coverage plan exist before any lens starts.
 - Findings appear in separate blocks per lens, each citing file and line.
 - With no design doc, the output says "Conformance skipped: no design document" and does not make up an intended design.
+- The output merges every lens's "not inspected" list, and names any area that no lens read.
 - The output ends with the worst issue per lens and gives no single overall verdict.
 
 ## Finish

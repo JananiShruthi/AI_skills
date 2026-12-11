@@ -1,7 +1,7 @@
 # 01 Map
 
-**Question:** What does the system actually do, and how is it built?
-**Output:** a short system map (Markdown, at most about 60 lines), kept in your working notes. The lenses share it, so it must be accurate. Facts only. Write no files.
+**Question:** What does the system actually do, how is it built, and who reads which part?
+**Output:** a short system map and a coverage plan (Markdown, at most about 70 lines), kept in your working notes. The lenses share it, so it must be accurate. Facts only. Write no files.
 
 ## Steps
 
@@ -20,8 +20,12 @@
 3. **Find the state machines.** Any `status` / `state` column or enum: list the values and which code moves between them.
 4. **Mark inference.** If you are guessing the intent behind a choice, prefix it with `Inferred:`. Everything else must be something you read.
 5. If a design document was given, do not copy its claims into the map. The map describes the code.
+6. **Plan coverage.** Split the code into its main areas (top-level packages or folders) and note roughly how many source files each has. Then assign areas to the lenses that will run, by name:
+   - every critical path and every area with more than about 10% of the source files goes to at least two lenses, so no big area is skipped by all of them;
+   - if an area is too big for one lens to read, split it and say which part each lens gets;
+   - areas you will not cover at all go under "Not covered", with the reason.
 
-## Map template
+## Template
 
 ```markdown
 ## System map
@@ -35,7 +39,11 @@
 **External dependencies:** <service: where called (`file:line`), timeout/retry present? yes/no/unknown>
 **Config, deploy, observability, tests:** <short bullets with paths>
 **Unknowns:** <what you could not determine>
+
+## Coverage plan
+- <area> (about N files): <lenses that must read it>
+- Not covered: <area: reason>
 ```
 
-**Done when:** every part is filled or says "none found", and every flow step has a file and line you actually opened.
+**Done when:** every part is filled or says "none found", every flow step has a file and line you actually opened, and every area is either assigned to lenses or listed under "Not covered".
 **Do not:** judge or recommend here. That is for the lenses.

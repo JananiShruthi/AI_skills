@@ -17,6 +17,9 @@
 
 Ask one short question if something is ambiguous. If you cannot ask (unattended run), take the default and state it as an assumption in the final output.
 
-If you noticed docs in the repo (`docs/`, `adr/`, `ARCHITECTURE.md`) that the user did not give you, mention them at the end as "available, not used". Do not treat them as the design document.
+If you noticed docs in the repo (`README`, `docs/`, `adr/`, `ARCHITECTURE.md`) that the user did not give you:
+- You may cite them as evidence of what they say. A README that tells operators to use port 8000 while the Dockerfile uses 4010 is a real finding.
+- Do not treat them as the design document, and do not run the Conformance lens against them.
+- List them at the end as "found, not used as a design document", and suggest running Conformance against the right one as a next pass.
 
 **Done when:** you know the codebase path, whether a design doc exists, the scope, and which lenses run.

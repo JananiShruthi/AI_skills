@@ -8,9 +8,10 @@ You are running ONE lens of a system design review: <lens name>.
 Read:
 1. <skill-dir>/modules/<lens-module>.md   (your instructions)
 2. <skill-dir>/references/finding-format.md   (how to write findings)
-3. The system map below
+3. The system map and coverage plan below
 4. The code at <codebase-path>. <If a design doc was given: and the design doc at <doc-path>.>
 
+Read first the areas the coverage plan assigns to your lens: <areas for this lens>.
 Do not use any other lens's results. Form your own view from the code.
 
 Rules:
@@ -18,10 +19,11 @@ Rules:
 - Do not modify any file.
 - Every finding needs a file and line (or doc section). If you cannot cite it, do not report it.
 - Before replying, re-open each cited location and confirm it shows what you claim.
-- Never write secret values. Cite file and line only.
+- Never write secret values, in findings or in anything you print. Cite file and line only. When you check a line that may hold a secret, confirm it exists without printing the value.
+- Other repo docs (README, docs/) may be cited as evidence of what they say. They are not the design document.
 
-System map:
-<paste the system map here>
+System map and coverage plan (pasted here, or a file path you can read: <path>):
+<paste the system map and coverage plan here>
 
-Reply with only: your findings in the format of finding-format.md, then a line "Not inspected:" listing anything you could not read.
+Reply with only: your findings in the format of finding-format.md, then a line "Not inspected:" listing every area, folder or file you did not read, with its path.
 ```

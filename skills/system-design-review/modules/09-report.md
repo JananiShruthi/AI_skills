@@ -1,18 +1,19 @@
 # 09 Report
 
 **Question:** What should the reader take away, per lens, and what do they do first?
-**Inputs:** the scope notes, the system map, and the findings from every lens that ran.
-**Default output:** print the report in the chat. **Only if the user asked for an HTML report** (or another file), build that too (step 4).
+**Inputs:** the scope notes, the system map and coverage plan, and the findings and "Not inspected" lists from every lens that ran.
+**Default output:** print the report in the chat. **Only if the user asked for an HTML report** (or another file), build that too (step 5).
 
 ## Steps
 
-1. **Re-check every finding.** Re-open the cited file and confirm the lines show what the finding says. Fix or drop any that do not. Confirm no secret values appear anywhere.
+1. **Re-check every finding.** Re-open the cited file and confirm the lines show what the finding says. Fix or drop any that do not. Do not print secret lines while checking: confirm the file and line exist, or redact the value. Confirm no secret values appear anywhere in the report.
 2. **Link duplicates.** If two lenses found the same root cause, keep both and add `Related:` to each. Do not delete either.
-3. **Print the report** in this order:
+3. **Merge coverage.** Combine the coverage plan with every lens's "Not inspected" list. Find the areas that no lens read. Put them first under "Not verified", biggest first, and name the biggest one in the Scope line. Offer a follow-up pass on them.
+4. **Print the report** in this order:
 
 ```markdown
 # System design review: <system name>
-**Scope:** <what was reviewed>   **Not inspected:** <what was not>   **Design doc:** <given / none>
+**Scope:** <what was reviewed>   **Not inspected by any lens:** <merged list>   **Design doc:** <given / none>
 
 ## Worst issue per lens
 | Lens | Worst issue | Id | Priority |
@@ -41,11 +42,14 @@ There is no overall score. The lenses measure different things.
 Note any dependencies ("DC-1 before FR-2").
 
 ## Not verified
-<what the lenses could not establish; docs found but not used>
+- Areas no lens read: <list, biggest first>
+- Areas only some lenses read: <list>
+- <anything else the lenses could not establish>
+- Repo docs found but not used as a design document: <list>. Running Conformance against one is a natural next pass.
 ```
 
-4. **HTML or another format, only if asked.** Build it from exactly the same content using your own capabilities or skills for creating HTML or documents. Keep the same order, one section per lens, and the same wording and priorities: formatting must not change the findings. Save it where the user said, else as `system_design_review.html` in the current directory, and tell the user the exact path. If you cannot create files, say so and print the Markdown instead.
-5. **Finish.** If you only printed, offer once to turn it into an HTML report.
+5. **HTML or another format, only if asked.** Build it from exactly the same content using your own capabilities or skills for creating HTML or documents. Keep the same order, one section per lens, and the same wording and priorities: formatting must not change the findings. Save it where the user said, else as `system_design_review.html` in the current directory, and tell the user the exact path. If you cannot create files, say so and print the Markdown instead.
+6. **Finish.** If you only printed, offer once to turn it into an HTML report.
 
 ## Rules for this step
 

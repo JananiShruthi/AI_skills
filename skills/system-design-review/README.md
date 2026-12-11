@@ -25,8 +25,13 @@ Copy this folder (keep the name `system-design-review`) into your agent's skills
 
 Add "and give me an HTML report" if you want a file.
 
+## Cost
+
+Each lens is a full pass over the code. On a large repo, a full review with one sub-agent per lens can use several hundred thousand tokens (one test run on a roughly 200-file Python service used about 615k tokens in about 2.5 minutes). For a cheaper run, ask for a quick review: it runs only the failure and recovery, data and concurrency, and security lenses.
+
 ## Limits
 
 - It reads code. It does not run the system or measure performance, so such findings are labelled as risks, not facts.
-- Large repos are reviewed on their critical paths; the output says what was not inspected.
+- Large repos are reviewed on their critical paths. The output merges what every lens did not read and names any area no lens covered.
+- Repo docs you did not hand over (README, `docs/`) can be cited as evidence, but they are never treated as the design document.
 - Quality depends on the agent and model. Treat findings as leads and read the cited lines.
