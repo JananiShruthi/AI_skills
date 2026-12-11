@@ -26,6 +26,7 @@ There is no overall score. The lenses measure different things.
 <2 to 3 sentences from the system map>
 
 ## Findings
+If there are more than about 20 findings, write P0 and P1 in the full format and P2 and P3 in the condensed format from `references/finding-format.md`, and say so in one line here.
 ### <Lens name>
 <findings in the format of references/finding-format.md, highest priority first>
 ### <next lens>

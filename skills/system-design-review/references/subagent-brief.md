@@ -18,6 +18,7 @@ Rules:
 - Do not invoke the system-design-review skill and do not spawn additional agents. Perform this review directly.
 - Do not modify any file.
 - Every finding needs a file and line (or doc section). If you cannot cite it, do not report it.
+- Get line numbers from one file at a time (`grep -n` or `sed -n` on a single file). Never cite line numbers from output that joined several files together (for example `cat -n a b c`): the numbers keep counting across files and point past the end of the real file.
 - Before replying, re-open each cited location and confirm it shows what you claim.
 - Never write secret values, in findings or in anything you print. Cite file and line only. When you check a line that may hold a secret, confirm it exists without printing the value.
 - Other repo docs (README, docs/) may be cited as evidence of what they say. They are not the design document.

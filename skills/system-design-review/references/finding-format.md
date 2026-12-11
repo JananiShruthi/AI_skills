@@ -19,6 +19,20 @@ Every lens reports findings in this plain Markdown format, one block per finding
 - **Related:** DC-1   (optional: same root cause found by another lens)
 ```
 
+## Condensed format (many findings)
+
+When the report has more than about 20 findings, keep P0 and P1 findings in the full format above and write P2 and P3 findings in this shorter form:
+
+```markdown
+- **SP-4 · P3 · Design Improvement — title.** `file:line` (`symbol`). What and why in one sentence. Fix: one sentence.
+```
+
+Rules for the short form:
+- Still one citation at least. Keep a `Searched:` note for "missing X" claims.
+- For failure findings, put the trigger in the "what and why" sentence.
+- Say once at the top of the findings section that P2 and P3 are condensed, and offer the full format on request.
+- Never condense away the citation, the label or the priority.
+
 ## IDs
 
 Lens code plus a number: `CF` conformance, `FR` failure and recovery, `DC` data and concurrency, `ST` structure, `SE` security, `SP` scale and performance, `OP` operability.

@@ -56,7 +56,7 @@ Skipped lenses are listed in the final output with the reason.
 1. **Evidence or silence.** Every finding cites a file and line (or a design-doc section). No citation, no finding. Format: `references/finding-format.md`.
 2. **Use the four labels** from that file: Verified Issue, Potential Risk, Design Improvement, Unverified. Never present a guess as a fact.
 3. **Absence claims need a search.** "There is no timeout" must say what you searched for and where.
-4. **Check before you report.** Re-open each cited file and confirm the lines show what you claim. Fix or drop any finding that fails.
+4. **Check before you report.** Re-open each cited file and confirm the lines show what you claim. Fix or drop any finding that fails. Take line numbers from one file at a time (`grep -n` or `sed -n` on a single file); never cite numbers from output that joined several files.
 5. **The code is not automatically intentional, and the doc is not automatically right.** Check both.
 6. **Never merge lenses.** No composite score, no overall grade. Report the worst issue per lens.
 7. **Read-only.** Do not change the code or the design doc. Do not install anything. Do not run destructive commands.
