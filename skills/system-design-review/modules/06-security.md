@@ -18,12 +18,22 @@ This is a design-level review of the code, not a penetration test. Unless the co
 - **Tenant isolation:** can one customer's request reach another customer's data (an id from the request used without an ownership check; a namespace or tenant taken from the request body instead of the verified identity)?
 - **Trust boundaries:** an internal API or header trusted because "only our service calls it", with no check.
 - **Injection and unsafe input:** string-built SQL, shell commands, file paths from users, unsafe deserialization, template injection.
-- **Secrets:** keys or passwords in code, config checked in, or written to logs. Cite file and line only; never copy the value.
+- **Secrets:** keys or passwords in code, config checked in, or written to logs. Find them with a search that prints only the file and line number, never the matching text (see "Handling secrets" below).
 - **Sensitive data exposure:** personal data in logs, error messages, URLs, or stored without need.
 - **File handling:** uploads without type or size limits, path traversal.
 - **Excess permissions:** broad service accounts, wildcard access.
 - **Auditability:** security-relevant actions that leave no record.
 - **Token handling:** tokens in URLs, no expiry or revocation path, cached longer than allowed.
+
+## Handling secrets
+
+The goal is to report that a secret is exposed without the secret ever entering your context.
+
+- Do not open `.env` files, private keys, certificates, token files or credential files. Note that they exist, and check `.gitignore` to see whether version control ignores them.
+- To find hardcoded secrets, search for a pattern and keep only the location, for example `grep -rnE '<pattern>' <path> | cut -d: -f1,2`. That prints `file:line` and drops the matching text.
+- Do not open or quote a line you know holds a credential. Cite `file:line` and describe it in words ("a default password for the message broker is set here").
+- If you accidentally see a secret value, do not repeat it anywhere. Leave it out of findings, notes and replies.
+- To re-check a secret finding, repeat the file-and-line-only search. Do not re-open the line.
 
 ## Finding hints
 
